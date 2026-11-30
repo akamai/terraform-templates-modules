@@ -1,6 +1,6 @@
 
 data "akamai_property_rules_builder" "rule_traffic_reporting" {
-  rules_v2026_02_16 {
+  rules_v2026_09_30 {
     name                  = "Traffic reporting"
     comments              = "Identify your main traffic segments so you can granularly zoom in your traffic statistics like hits, bandwidth, offload, response codes, and errors."
     criteria_must_satisfy = "all"

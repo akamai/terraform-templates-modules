@@ -1,6 +1,6 @@
 
 data "akamai_property_rules_builder" "rule_other_static_objects" {
-  rules_v2026_02_16 {
+  rules_v2026_09_30 {
     name                  = "Other static objects"
     comments              = "Override the default caching behavior for other static objects."
     criteria_must_satisfy = "any"
