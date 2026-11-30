@@ -1,6 +1,6 @@
 
 data "akamai_property_rules_builder" "rule_fonts" {
-  rules_v2026_02_16 {
+  rules_v2026_09_30 {
     name                  = "Fonts"
     comments              = "Override the default caching behavior for fonts."
     criteria_must_satisfy = "any"
