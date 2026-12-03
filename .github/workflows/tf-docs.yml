@@ -129,6 +129,24 @@ jobs:
           output-method: inject
           git-push: true
 
+      - name: Generate terraform-docs for CPR - Content Protection
+        uses: terraform-docs/gh-actions@v1.4.1
+        with:
+          working-dir: ./cpr/content-protection
+          config-file: ../../.terraform-docs.yaml
+          output-file: README.md
+          output-method: inject
+          git-push: true
+
+      - name: Generate terraform-docs for CPR - Activate Security
+        uses: terraform-docs/gh-actions@v1.4.1
+        with:
+          working-dir: ./cpr/activate-security
+          config-file: ../../.terraform-docs.yaml
+          output-file: README.md
+          output-method: inject
+          git-push: true
+
       - name: Generate terraform-docs for Delivery
         uses: terraform-docs/gh-actions@v1.4.1
         with:
