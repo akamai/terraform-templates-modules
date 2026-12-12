@@ -114,26 +114,49 @@ locals {
 # that was started in Control Center before adopting Terraform will therefore
 # fail on the sequence unless those rules are carried through.
 #
-# No depends_on, deliberately - this reads at plan time, before any rule this
-# module creates exists, so the "unmanaged" set stays correct on both the first
-# run and every run after it.
+# depends_on is required for correctness, not just ordering.
+#
+# A plan-time read returns the policy as it is BEFORE this apply, which still
+# contains any rule the apply is about to delete. That rule is no longer in
+# `managed_rule_ids`, so it would be carried through as "unmanaged" and the
+# sequence would be one entry longer than the policy, which the API rejects
+# with "the content protection rule sequence does not contain the correct
+# number of entries".
+#
+# Depending on the rules makes Terraform defer this read to apply time
+# whenever any of them are changing, so the result reflects the policy as it
+# will actually be. When nothing is changing the read still happens at plan
+# time, so a no-op plan stays a clean "No changes".
 data "akamai_botman_content_protection_rule" "existing" {
   config_id          = local.config_id
   security_policy_id = local.policy_id
+
+  depends_on = [akamai_botman_content_protection_rule.this]
 }
 
 locals {
   existing_rules = try(jsondecode(data.akamai_botman_content_protection_rule.existing.json).contentProtectionRules, [])
 
-  # Matched by name, which is what this module uses as its identity.
-  managed_rule_names = [for rule in var.rules : rule.name]
+  # Ownership is decided on the API's rule ID, never on the display name.
+  #
+  # The name is mutable and is not guaranteed to match `var.rules[*].name`: a
+  # rule renamed in Control Center, or one whose `raw_json` carries a different
+  # `contentProtectionRuleName`, would be misclassified as unmanaged. Its ID
+  # would then appear in the sequence twice - once carried through as
+  # "unmanaged", once from the managed list - and the API rejects that with
+  # "#/contentProtectionRuleSequence: field cannot have duplicate entries".
+  #
+  # On the first run, and on any run that adds a rule, the new IDs are unknown
+  # at plan time, so `unmanaged_rules` resolves during apply instead. That is
+  # correct but means the check below cannot evaluate on those runs.
+  managed_rule_ids = [for rule in akamai_botman_content_protection_rule.this : rule.content_protection_rule_id]
 
   unmanaged_rules = [
     for rule in local.existing_rules : {
       id   = rule.contentProtectionRuleId
       name = rule.contentProtectionRuleName
     }
-    if !contains(local.managed_rule_names, rule.contentProtectionRuleName)
+    if !contains(local.managed_rule_ids, rule.contentProtectionRuleId)
   ]
 }
 
