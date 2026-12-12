@@ -33,7 +33,17 @@ output "unmanaged_rules" {
   value       = local.unmanaged_rules
 }
 
+# Rules using `raw_json` are excluded rather than reported.
+#
+# `rule_payloads` sends their JSON verbatim, so `action` and `default_action`
+# play no part in what is deployed - reporting a resolved value for them would
+# state the opposite of the truth whenever the raw payload denies. A raw
+# payload can also carry a different action per telemetry channel, which this
+# scalar cannot express.
 output "resolved_actions" {
-  description = "Effective Aggressive-segment action per rule, after applying default_action and any per-rule override. The Strict segment is always monitor."
-  value       = local.resolved_actions
+  description = "Effective Aggressive-segment action per typed rule, after applying default_action and any per-rule override. The Strict segment is always monitor. Rules using raw_json are excluded because their actions are defined by the raw payload."
+  value = {
+    for name, action in local.resolved_actions : name => action
+    if local.rules_by_name[name].raw_json == null
+  }
 }

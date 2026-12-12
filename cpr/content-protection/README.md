@@ -225,7 +225,7 @@ No modules.
 | <a name="output_config_name"></a> [config\_name](#output\_config\_name) | Security Configuration name (referencing this output defers by-name lookups until the config is resolved) |
 | <a name="output_content_protection_rule_ids"></a> [content\_protection\_rule\_ids](#output\_content\_protection\_rule\_ids) | Map of rule names to their content protection rule IDs |
 | <a name="output_javascript_injection_rule_ids"></a> [javascript\_injection\_rule\_ids](#output\_javascript\_injection\_rule\_ids) | Map of JavaScript injection rule names to their rule IDs |
-| <a name="output_resolved_actions"></a> [resolved\_actions](#output\_resolved\_actions) | Effective Aggressive-segment action per rule, after applying default\_action and any per-rule override. The Strict segment is always monitor. |
+| <a name="output_resolved_actions"></a> [resolved\_actions](#output\_resolved\_actions) | Effective Aggressive-segment action per typed rule, after applying default\_action and any per-rule override. The Strict segment is always monitor. Rules using raw\_json are excluded because their actions are defined by the raw payload. |
 | <a name="output_rule_evaluation_order"></a> [rule\_evaluation\_order](#output\_rule\_evaluation\_order) | Rule names in the order they are evaluated |
 | <a name="output_security_policy_id"></a> [security\_policy\_id](#output\_security\_policy\_id) | Security Policy ID the content protection rules were added to |
 | <a name="output_unmanaged_rules"></a> [unmanaged\_rules](#output\_unmanaged\_rules) | Content protection rules present in the policy but not declared in `rules`. They are carried through the sequence ahead of the managed rules. Anything listed here is configuration drift. |
