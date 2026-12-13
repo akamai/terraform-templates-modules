@@ -167,7 +167,7 @@ variable "rules" {
   }
 
   validation {
-    condition     = alltrue([for r in var.rules : r.action == null || contains(["monitor", "deny"], coalesce(r.action, "monitor"))])
+    condition     = alltrue([for r in var.rules : r.action == null ? true : contains(["monitor", "deny"], r.action)])
     error_message = "Rule `action` must be either monitor or deny. Only the Aggressive segment is actionable; the Strict segment is always monitor."
   }
 
@@ -177,12 +177,12 @@ variable "rules" {
   }
 
   validation {
-    condition     = alltrue([for r in var.rules : r.challenge_type == null || contains(["TRANSPARENT", "DYNAMIC"], coalesce(r.challenge_type, "TRANSPARENT"))])
+    condition     = alltrue([for r in var.rules : r.challenge_type == null ? true : contains(["TRANSPARENT", "DYNAMIC"], r.challenge_type)])
     error_message = "challenge_type must be TRANSPARENT or DYNAMIC."
   }
 
   validation {
-    condition     = alltrue([for r in var.rules : r.challenge_method == null || contains(["RANDOM", "ANY_TILES", "MATCHING_TILES", "EVEN_OR_ODD_TILES"], coalesce(r.challenge_method, "RANDOM"))])
+    condition     = alltrue([for r in var.rules : r.challenge_method == null ? true : contains(["RANDOM", "ANY_TILES", "MATCHING_TILES", "EVEN_OR_ODD_TILES"], r.challenge_method)])
     error_message = "challenge_method must be one of: RANDOM, ANY_TILES, MATCHING_TILES, EVEN_OR_ODD_TILES."
   }
 
@@ -204,7 +204,7 @@ variable "rules" {
     condition = alltrue(flatten([
       for r in var.rules : [
         for c in r.conditions :
-        c.type != "regexCondition" || (c.value != null && c.name != null && contains(["PATH", "FILENAME", "HOSTNAME"], coalesce(c.name, "PATH")))
+        c.type != "regexCondition" || (c.value != null && c.name != null && contains(["PATH", "FILENAME", "HOSTNAME"], c.name))
       ]
     ]))
     error_message = "A regexCondition requires `value` (the regex) and `name` set to PATH, FILENAME or HOSTNAME."
