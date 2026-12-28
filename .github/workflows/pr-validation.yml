@@ -102,6 +102,18 @@ jobs:
           terraform init -backend=false
           terraform validate
 
+      - name: Terraform Validate - CPR - Content Protection Module
+        working-directory: ./cpr/content-protection
+        run: |
+          terraform init -backend=false
+          terraform validate
+
+      - name: Terraform Validate - CPR - Activate Security Module
+        working-directory: ./cpr/activate-security
+        run: |
+          terraform init -backend=false
+          terraform validate
+
       - name: Terraform Validate - Delivery 
         working-directory: ./delivery
         run: |
@@ -157,6 +169,10 @@ jobs:
       - name: Run TFLint -  BMP - Bot Manager Premier
         working-directory: ./bmp
         run: tflint --recursive   
+
+      - name: Run TFLint - CPR - Content Protector
+        working-directory: ./cpr
+        run: tflint --recursive
 
       - name: Run TFLint - Delivery
         working-directory: ./delivery
