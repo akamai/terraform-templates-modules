@@ -148,7 +148,8 @@ jobs:
   # Opens a PR main → integration so that hotfixes and release commits (VERSION/CHANGELOG)
   # flow back into integration without requiring admin rights to bypass the integration ruleset.
   # Runs after every push to main (even when no release was created), and is a no-op when
-  # integration already contains main or a backmerge PR is already open.
+  # main has no file changes missing from integration (e.g. only the "Merge pull request ... from
+  # integration" commit of a normal promotion) or a backmerge PR is already open.
   backmerge:
     name: Open Backmerge PR (main → integration)
     runs-on: ubuntu-latest
@@ -166,9 +167,11 @@ jobs:
           RELEASE_TAG: ${{ needs.release.outputs.tag }}
           RELEASE_SKIPPED: ${{ needs.release.outputs.skipped }}
         run: |
-          ahead_by=$(gh api "repos/$REPO/compare/$TARGET_BRANCH...$SOURCE_BRANCH" --jq '.ahead_by')
-          if [ "$ahead_by" -eq 0 ]; then
-            echo "✅ $TARGET_BRANCH already contains $SOURCE_BRANCH, no backmerge needed"
+          # Three-dot compare = changes on main since the merge base with integration.
+          # ahead_by counts commits (including empty promotion merge commits); files_changed is what matters.
+          read -r ahead_by files_changed < <(gh api "repos/$REPO/compare/$TARGET_BRANCH...$SOURCE_BRANCH" --jq '"\(.ahead_by) \(.files | length)"')
+          if [ "$files_changed" -eq 0 ]; then
+            echo "✅ $TARGET_BRANCH has no file differences from $SOURCE_BRANCH ($ahead_by commit(s) ahead, all empty merges), no backmerge needed"
             exit 0
           fi
 

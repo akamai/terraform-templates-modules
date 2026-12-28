@@ -274,7 +274,7 @@ This repository uses **three automated workflows** that execute in sequence:
 **Purpose:** Keep `integration` in sync with `main` (hotfixes and the `chore(release)` VERSION/CHANGELOG commit) without requiring admin rights to bypass the `integration` ruleset
 
 **Runs:**
-1. Compares `integration...main`. If `integration` already contains `main`, it does nothing.
+1. Compares `integration...main`. If `main` has no file changes missing from `integration` (for example, only the empty `Merge pull request ... from integration` commit of a normal promotion), it does nothing.
 2. If a `main` → `integration` PR is already open, it does nothing. The open PR picks up the new commits automatically.
 3. Otherwise opens a PR `main` → `integration` using the `TEMPLATES_TOKEN` PAT, so the PR status checks run (PRs opened with `GITHUB_TOKEN` do not trigger workflows)
 
