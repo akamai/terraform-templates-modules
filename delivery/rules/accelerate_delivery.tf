@@ -1,6 +1,6 @@
 
 data "akamai_property_rules_builder" "rule_accelerate_delivery" {
-  rules_v2026_02_16 {
+  rules_v2026_09_30 {
     name                  = "Accelerate delivery"
     comments              = "Control the settings related to improving the performance of delivering objects to your users."
     criteria_must_satisfy = "all"
