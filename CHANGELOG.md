@@ -1,3 +1,13 @@
+# [2.2.0](https://github.com/akamai/terraform-templates-modules/compare/v2.1.0...v2.2.0) (2026-12-28)
+
+
+### Features
+
+* **aap-asm:** upgrade client lists (DOHRMY-164) ([30e9d9c](https://github.com/akamai/terraform-templates-modules/commit/30e9d9cb19eec2011b2105a088586c65696d198a)), closes [#71](https://github.com/akamai/terraform-templates-modules/issues/71) [#75](https://github.com/akamai/terraform-templates-modules/issues/75)
+* **pm:** upgrade PM rule format to 2026-09-30 (DOHRMY-167) ([902600c](https://github.com/akamai/terraform-templates-modules/commit/902600c3e630f245fae8e0d59bead7343d9acf81)), closes [#73](https://github.com/akamai/terraform-templates-modules/issues/73) [#75](https://github.com/akamai/terraform-templates-modules/issues/75)
+
+
+
 # [2.1.0](https://github.com/akamai/terraform-templates-modules/compare/v2.0.4...v2.1.0) (2026-11-11)
 
 
