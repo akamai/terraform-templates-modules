@@ -1,6 +1,6 @@
 
 data "akamai_property_rules_builder" "rule_html_pages" {
-  rules_v2026_02_16 {
+  rules_v2026_09_30 {
     name                  = "HTML pages"
     comments              = "Override the default caching behavior for HTML pages cached on edge servers."
     criteria_must_satisfy = "all"

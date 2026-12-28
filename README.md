@@ -16,3 +16,10 @@ The Terraform Modules contained in this repository cover various onboarding scen
 * DOM 
 
 Even though these modules could be used as stand-alone with little tweaking the purpose is to use them via the official [PS Terraform Templates](https://github.com/akamai/terraform-templates).
+
+## Property Manager rule format
+
+| Module | Akamai provider | Rule format |
+|--------|-----------------|-------------|
+| `delivery` (Ion / Ion-Premier) | `~> 12.0` | `v2026-09-30` |
+| `delivery-media` (AMD) | `~> 11.1` | `v2026-07-21` |

@@ -1,6 +1,6 @@
 
 data "akamai_property_rules_builder" "rule_augment_insights" {
-  rules_v2026_02_16 {
+  rules_v2026_09_30 {
     name                  = "Augment insights"
     comments              = "Control the settings related to monitoring and reporting. This gives you additional visibility into your traffic and audiences."
     criteria_must_satisfy = "all"

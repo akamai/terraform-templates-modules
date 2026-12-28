@@ -1,6 +1,6 @@
 
 data "akamai_property_rules_builder" "rule_site_failover" {
-  rules_v2026_02_16 {
+  rules_v2026_09_30 {
     name                  = "Site failover"
     comments              = "Specify how edge servers respond when the origin is not available."
     criteria_must_satisfy = "any"

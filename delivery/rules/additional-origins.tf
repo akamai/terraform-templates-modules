@@ -1,5 +1,5 @@
 data "akamai_property_rules_builder" "rule_additional_origins" {
-  rules_v2026_02_16 {
+  rules_v2026_09_30 {
     name                  = "Additional Origins"
     comments              = "Parent rule for adding extra origins based on hostname matches."
     criteria_must_satisfy = "all"
@@ -12,7 +12,7 @@ data "akamai_property_rules_builder" "rule_additional_origins" {
 data "akamai_property_rules_builder" "rule_additional_origin" {
   count = var.additional_origins != null ? length(keys(var.additional_origins)) : 0
 
-  rules_v2026_02_16 {
+  rules_v2026_09_30 {
     name                  = var.additional_origins[keys(var.additional_origins)[count.index]].origin_name
     criteria_must_satisfy = "all"
 
