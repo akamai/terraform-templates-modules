@@ -9,7 +9,7 @@ on:
       - '.github/workflows/**.yml'
       
 env:
-  TF_VERSION: '1.12.1'
+  TF_VERSION: '1.14.9'
 
 jobs:
   # Server-side enforcement of Conventional Commits. The local commit-msg hook in
@@ -259,10 +259,6 @@ jobs:
       - name: Run TFLint -  CPS - Third Party 
         working-directory: ./third-party-cert
         run: tflint --recursive
-
-
-
-     
 
       - name: Run Trivy Security Scan
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
