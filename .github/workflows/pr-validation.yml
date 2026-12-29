@@ -176,6 +176,12 @@ jobs:
           terraform init -backend=false
           terraform validate
 
+      - name: Terraform Validate - Delivery Media
+        working-directory: ./delivery-media
+        run: |
+          terraform init -backend=false
+          terraform validate
+
       - name: Terraform Validate - DOM 
         working-directory: ./dom
         run: |
@@ -228,6 +234,10 @@ jobs:
 
       - name: Run TFLint - Delivery
         working-directory: ./delivery
+        run: tflint --recursive
+
+      - name: Run TFLint - Delivery Media
+        working-directory: ./delivery-media
         run: tflint --recursive
 
       - name: Run TFLint -  DOM
