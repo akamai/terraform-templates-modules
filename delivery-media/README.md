@@ -79,15 +79,15 @@ module "example" {
 ## Requirements
 
 | Name | Version |
-| ---- | ------- |
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0 |
-| <a name="requirement_akamai"></a> [akamai](#requirement\_akamai) | ~> 10.1 |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.14.0 |
+| <a name="requirement_akamai"></a> [akamai](#requirement\_akamai) | ~> 11.1 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.6 |
 
 ## Resources
 
 | Name | Type |
-| ---- | ---- |
+|------|------|
 | [akamai_cp_code.this](https://registry.terraform.io/providers/akamai/akamai/latest/docs/resources/cp_code) | resource |
 | [akamai_edge_hostname.this](https://registry.terraform.io/providers/akamai/akamai/latest/docs/resources/edge_hostname) | resource |
 | [akamai_property.this](https://registry.terraform.io/providers/akamai/akamai/latest/docs/resources/property) | resource |
@@ -98,13 +98,13 @@ module "example" {
 ## Modules
 
 | Name | Source | Version |
-| ---- | ------ | ------- |
+|------|--------|---------|
 | <a name="module_rules"></a> [rules](#module\_rules) | ./rules | n/a |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-| ---- | ----------- | ---- | ------- | :------: |
+|------|-------------|------|---------|:--------:|
 | <a name="input_activation_contacts"></a> [activation\_contacts](#input\_activation\_contacts) | Email addresses notified on activation. | `list(string)` | n/a | yes |
 | <a name="input_contract_id"></a> [contract\_id](#input\_contract\_id) | Akamai contract ID (e.g. ctr\_1-AB123). | `string` | n/a | yes |
 | <a name="input_default_origin"></a> [default\_origin](#input\_default\_origin) | Origin hostname from where AMD fetches content. | `string` | n/a | yes |
@@ -161,7 +161,7 @@ module "example" {
 ## Outputs
 
 | Name | Description |
-| ---- | ----------- |
+|------|-------------|
 | <a name="output_cert_status"></a> [cert\_status](#output\_cert\_status) | Hostname-to-edge-hostname mapping with certificate provisioning type, for reference. |
 | <a name="output_cpcode_id"></a> [cpcode\_id](#output\_cpcode\_id) | ID of the created CP code. |
 | <a name="output_property_id"></a> [property\_id](#output\_property\_id) | ID of the created property. |
