@@ -22,7 +22,7 @@ jobs:
     
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           # PAT required to bypass branch protection rules (GITHUB_TOKEN cannot bypass them)
@@ -32,7 +32,7 @@ jobs:
       # Outputs: skipped (true if no releasable commits), version, tag, clean_changelog
       - name: Conventional Changelog Action
         id: changelog
-        uses: TriPSs/conventional-changelog-action@v6
+        uses: TriPSs/conventional-changelog-action@469f0e5e35831fbd1962706f29f65daf0a5723f2 # v6.5.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           output-file: "CHANGELOG.md"
@@ -67,7 +67,7 @@ jobs:
 
       # Create GitHub release with auto-generated changelog if there are releasable commits (feat:, fix:, feat!:)
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         if: ${{ steps.changelog.outputs.skipped == 'false' }}
         with:
           tag_name: ${{ steps.changelog.outputs.tag }}
@@ -89,7 +89,7 @@ jobs:
     
     steps:
       - name: Checkout templates repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.TEMPLATES_REPO }}
           token: ${{ secrets.TEMPLATES_TOKEN }}
